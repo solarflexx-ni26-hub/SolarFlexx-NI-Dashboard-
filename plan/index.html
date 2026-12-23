@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SolarFlexx systems plan</title>
-<meta name="claude:search" content="A build plan for SolarFlexx (NI) Ltd, a Northern Ireland solar installer, setting out GoHighLevel as the CRM front end and what to build around it. Covers a four-phase rollout from lead capture through invoicing to the twelve-month health check, performance benchmarking and stock control, plus a full specification for the enquiry form including fields, branching and auto-replies, and who in the team owns which part. Written as a scannable roadmap with phases, costs, trade-offs and open questions, like an internal operations plan or technology roadmap.">
+<meta name="claude:search" content="A build plan for SolarFlexx (NI) Ltd, a Northern Ireland solar installer, setting out GoHighLevel as the CRM front end and what to build around it. Covers a four-phase rollout from lead capture through invoicing to the twelve-month health check, performance benchmarking and stock control, plus a full specification for the enquiry form including fields, branching and auto-replies, who in the team owns which part, and how the two-year free maintenance period converts into recurring revenue. Written as a scannable roadmap with phases, costs, trade-offs and open questions, like an internal operations plan or technology roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -206,6 +206,59 @@ footer{border-top:1px solid var(--rule); padding-top:20px; margin-top:12px; font
 </section>
 
 <section>
+  <h2>What the business is actually building</h2>
+  <p>Installs are the acquisition engine. The maintenance book is the asset. At 500 installs with 150 on paid contracts, the recurring revenue is the win — so recurring revenue under contract is the headline number, not install turnover.</p>
+
+  <h3 style="margin-top:20px">The free period, as offered</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>When</th><th>What they get</th><th>Included</th></tr></thead>
+      <tbody>
+        <tr><td class="stage">Year 1</td><td>One PV panel clean, deionised water</td><td class="auto">Free</td></tr>
+        <tr><td class="stage">Month 12</td><td>Health Check: safety and compliance, then performance against proposal</td><td class="auto">Free</td></tr>
+        <tr><td class="stage">Year 2</td><td>One PV panel clean, deionised water</td><td class="auto">Free</td></tr>
+        <tr><td class="stage">Month 24</td><td>Health Check, and the conversion conversation</td><td class="auto">Free</td></tr>
+        <tr><td class="stage">Biocide</td><td>Multi-treatment, dry days only. Rarely needed inside two years</td><td class="auto">Chargeable</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The cost of the free period was absorbed rather than priced in — roughly £1,000 to £1,500 a job, not added to the quote. Across 47 installs that is real money invested in proving the model. It should be visible, not estimated.</p>
+
+  <h3 style="margin-top:20px">Two bases, two different jobs</h3>
+  <div class="cols">
+    <div class="col">
+      <h3>47 own installs <span class="tag no">Long cycle</span></h3>
+      <ul>
+        <li>Original proposal figures on file, so generation can be benchmarked against what was pitched</li>
+        <li>Free period runs two years; first conversions due from 2028</li>
+        <li>The long game, and the one that compounds</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>~85 orphan systems <span class="tag win">Proving it now</span></h3>
+      <ul>
+        <li>Previous installers, neighbours, fit-and-forget jobs</li>
+        <li>No proposal figures, so the first Health Check sets the baseline</li>
+        <li>Around 20 have led to an EV charger or battery sale: roughly one in four</li>
+        <li>Cycle measured in months, not years</li>
+      </ul>
+    </div>
+  </div>
+  <div class="flag">
+    <p><strong>The orphan base is the proof of concept, not the sideline.</strong> It converts at around one in four with no two-year wait, while the install base won't produce conversion data until 2028. It currently arrives by referral and accident. Every forgotten system in Antrim is a prospect for it, and nobody else is making that offer.</p>
+  </div>
+
+  <h3 style="margin-top:20px">Track from day one</h3>
+  <ul>
+    <li><strong>Free period end date</strong>, diarised the day the install completes. The conversion conversation is the most valuable moment in the lifecycle and should never arrive as a surprise.</li>
+    <li><strong>Cost to serve</strong> per customer during the free period — cleans, health checks, travel, remedials.</li>
+    <li><strong>Conversion rate</strong> at the end of the free period, once there is one.</li>
+    <li><strong>Upgrade revenue</strong> arising from a health check, split between own installs and orphan systems.</li>
+    <li><strong>Recurring revenue under contract</strong>, the number the whole strategy is aimed at.</li>
+  </ul>
+</section>
+
+<section>
   <h2>The four stages</h2>
 
   <div class="phase">
@@ -237,7 +290,8 @@ footer{border-top:1px solid var(--rule); padding-top:20px; margin-top:12px; font
     <div class="phase-head"><span class="num">3</span><h3>The recurring engine</h3><span class="when">March–April</span></div>
     <ul>
       <li><strong>Asset register</strong> — every install becomes a system record: panel count and model, inverter, battery, serials, commissioning date, and the proposal's predicted annual yield</li>
-      <li>Year-one panel clean scheduled automatically at handover</li>
+      <li>Panel cleans scheduled automatically in both free years</li>
+      <li>Biocide handled as a weather-dependent sequence, not a single job: several treatments, dry days only</li>
       <li>12-month Health Check booked automatically — safety and compliance first, then performance</li>
       <li>Actual generation benchmarked against what you pitched, anomalies flagged, upgrade scope identified</li>
       <li>Branded report generated for the customer</li>
