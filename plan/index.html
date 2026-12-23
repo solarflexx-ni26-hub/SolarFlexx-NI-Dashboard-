@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SolarFlexx systems plan</title>
-<meta name="claude:search" content="A build plan for SolarFlexx (NI) Ltd, a Northern Ireland solar installer, setting out GoHighLevel as the CRM front end and what to build around it. Covers a four-phase rollout from lead capture through invoicing to the twelve-month health check, performance benchmarking and stock control, plus a full specification for the enquiry form including fields, branching and auto-replies. Written as a scannable roadmap with phases, costs, trade-offs and open questions, like an internal operations plan or technology roadmap.">
+<meta name="claude:search" content="A build plan for SolarFlexx (NI) Ltd, a Northern Ireland solar installer, setting out GoHighLevel as the CRM front end and what to build around it. Covers a four-phase rollout from lead capture through invoicing to the twelve-month health check, performance benchmarking and stock control, plus a full specification for the enquiry form including fields, branching and auto-replies, and who in the team owns which part. Written as a scannable roadmap with phases, costs, trade-offs and open questions, like an internal operations plan or technology roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -258,6 +258,37 @@ footer{border-top:1px solid var(--rule); padding-top:20px; margin-top:12px; font
 </section>
 
 <section>
+  <h2>Who runs what</h2>
+  <p>This decides more about the build than any feature comparison, because a system either gets used or it doesn't.</p>
+  <div class="cols">
+    <div class="col">
+      <h3>Carla <span class="tag win">Primary user</span></h3>
+      <ul>
+        <li>Business support manager, running most of the day to day</li>
+        <li>Pre-qualification calls</li>
+        <li>David's survey diary</li>
+        <li>Background operations and chasing</li>
+        <li>Everything channels through her, centralised</li>
+      </ul>
+      <p style="font-size:15px; color:var(--ink-2)">Build the desk view around her: today's queue, who needs ringing, what's overdue, what's waiting on a decision.</p>
+    </div>
+    <div class="col">
+      <h3>David <span class="tag no">Mobile only</span></h3>
+      <ul>
+        <li>Sales and all surveys</li>
+        <li>Decisions on money and stop-go</li>
+        <li>On the road most of the day</li>
+      </ul>
+      <p style="font-size:15px; color:var(--ink-2)">Build for one tap: open a customer, see everything, keep moving. Alerts only for money and decisions.</p>
+    </div>
+  </div>
+  <p>Two employed electricians make up the rest of the team. Less reliance on subcontractors than a year ago, which means job scheduling and stock can assume your own people.</p>
+  <div class="flag">
+    <p><strong>Route urgent alerts to one named phone, not a shared inbox.</strong> A 15-minute callback target only works when someone specifically owns it. Anything landing in a queue that belongs to everybody belongs to nobody.</p>
+  </div>
+</section>
+
+<section>
   <h2>The enquiry form</h2>
   <p>The first thing to build, and the one piece that touches every channel. One form, a different link in each bio, so TikTok, Instagram, LinkedIn and the website all land in the same funnel.</p>
 
@@ -416,10 +447,9 @@ footer{border-top:1px solid var(--rule); padding-top:20px; margin-top:12px; font
   <h2>What I need from you to start</h2>
   <div class="ask">
     <ol>
-      <li><strong>Your social handles</strong> — TikTok, Instagram, Facebook, LinkedIn, YouTube. I couldn't find any by search except a LinkedIn page at roughly 80 followers, and they all need wiring into the funnel.</li>
-      <li><strong>How many of your 120+ maintained systems you installed yourself.</strong> If most are yours, you have proposal figures to benchmark against. If they're inherited, the first Health Check has to establish the baseline — a different build and a different sales conversation.</li>
-      <li><strong>Whether the ops manager runs this day to day.</strong> Design decisions change depending on who's driving it.</li>
-      <li><strong>Your standard terms and conditions.</strong> They need a retention of title clause before the next deposit is taken.</li>
+      <li><strong>How many of your 120+ maintained systems you installed yourself.</strong> If most are yours, you have proposal figures to benchmark against. If they're inherited, the first Health Check has to establish the baseline — a different build and a different sales conversation. This is the one answer stage 3 depends on.</li>
+      <li><strong>Your standard terms and conditions.</strong> They need a retention of title clause — goods remain SolarFlexx property until paid for in full — before the next deposit is taken.</li>
+      <li><strong>Confirmation of the handles</strong>, since the brand carries two x's: @solarflexx.ni on TikTok and Instagram, and the SolarFlexx (NI) Ltd page on LinkedIn.</li>
     </ol>
     <p>None of it needs doing before the new year. Stage 1 is the one that pays for itself, and it's the one to start.</p>
   </div>
