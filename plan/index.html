@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolarFlexx systems plan</title>
+<meta name="claude:search" content="A build plan for SolarFlexx (NI) Ltd, a Northern Ireland solar installer, setting out GoHighLevel as the CRM front end and what to build around it. Covers a four-phase rollout from lead capture through invoicing to the twelve-month health check, performance benchmarking and stock control. Written as a scannable roadmap with phases, costs, trade-offs and open questions, like an internal operations plan or technology roadmap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: single measured column, phase cards as the spine, tables for the journey map */
+:root{
+  --bg:#FAF7F3;
+  --surface:#FFFFFF;
+  --surface-2:#F2EDE6;
+  --ink:#1F1A15;
+  --ink-2:#5C5349;
+  --rule:#DED5C9;
+  --accent:#B4600F;
+  --good:#008A78;
+  --crit:#A8322A;
+  --display:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15120F; --surface:#1E1A16; --surface-2:#282420;
+    --ink:#F2EDE6; --ink-2:#AFA496; --rule:#3A332B;
+    --accent:#C87B2B; --good:#22A797; --crit:#D8635A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15120F; --surface:#1E1A16; --surface-2:#282420;
+  --ink:#F2EDE6; --ink-2:#AFA496; --rule:#3A332B;
+  --accent:#C87B2B; --good:#22A797; --crit:#D8635A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px; margin:0 auto; padding:40px 20px 88px}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; line-height:1.2; margin:0}
+h1{font-size:clamp(28px,6vw,40px); font-weight:700; letter-spacing:-.02em}
+h2{font-size:clamp(21px,4vw,26px); font-weight:600; margin:0 0 14px; letter-spacing:-.01em}
+h3{font-size:18px; font-weight:600; margin:0 0 6px}
+p{margin:0 0 15px; max-width:66ch}
+ul{margin:0 0 15px; padding-left:20px; max-width:66ch}
+li{margin-bottom:7px}
+strong{font-weight:600}
+a{color:var(--accent)}
+em{font-style:italic}
+
+.eyebrow{
+  font-family:var(--mono); font-size:12px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--accent); margin:0 0 10px;
+}
+.lede{font-size:19px; color:var(--ink-2); max-width:60ch; margin-bottom:8px}
+header{border-bottom:2px solid var(--ink); padding-bottom:26px; margin-bottom:34px}
+.meta{font-family:var(--mono); font-size:12.5px; color:var(--ink-2); margin:14px 0 0}
+
+section{margin-bottom:44px}
+
+.verdict{
+  background:var(--surface); border:1px solid var(--rule);
+  border-left:4px solid var(--accent); border-radius:4px;
+  padding:22px 22px 8px; margin-bottom:24px;
+}
+.verdict h2{margin-bottom:10px}
+
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px}
+@media (max-width:560px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:18px 18px 6px}
+.col h3{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+.tag{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:3px 7px; border-radius:3px; font-weight:500; white-space:nowrap;
+}
+.tag.win{background:color-mix(in srgb, var(--good) 15%, transparent); color:var(--good)}
+.tag.no{background:color-mix(in srgb, var(--ink-2) 14%, transparent); color:var(--ink-2)}
+.col ul{font-size:15.5px; padding-left:18px}
+
+.phase{
+  background:var(--surface); border:1px solid var(--rule); border-radius:4px;
+  padding:20px 20px 8px; margin-bottom:14px;
+}
+.phase-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:4px}
+.num{
+  font-family:var(--mono); font-size:13px; font-weight:500;
+  color:var(--bg); background:var(--accent);
+  width:26px; height:26px; border-radius:3px;
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+}
+.when{font-family:var(--mono); font-size:12px; color:var(--ink-2); margin-left:auto}
+.payoff{
+  font-size:15px; color:var(--ink-2); font-style:italic;
+  border-top:1px solid var(--rule); padding-top:11px; margin:4px 0 14px;
+}
+
+.tablewrap{overflow-x:auto; margin-bottom:18px; border:1px solid var(--rule); border-radius:4px}
+table{border-collapse:collapse; width:100%; font-size:15px; min-width:460px; background:var(--surface)}
+th,td{text-align:left; padding:10px 13px; border-bottom:1px solid var(--rule); vertical-align:top}
+th{
+  font-family:var(--mono); font-size:11px; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--ink-2); font-weight:500; background:var(--surface-2);
+}
+tr:last-child td{border-bottom:none}
+td.stage{font-weight:600; white-space:nowrap}
+.auto{font-family:var(--mono); font-size:12.5px; color:var(--accent)}
+.num-cell{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+.flag{
+  background:var(--surface-2); border:1px solid var(--rule);
+  border-left:3px solid var(--crit); border-radius:4px;
+  padding:15px 17px 3px; margin:18px 0; font-size:15.5px;
+}
+.flag p{max-width:none}
+.flag strong{color:var(--crit)}
+
+.ask{background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:20px 20px 8px}
+.ask ol{margin:0 0 14px; padding-left:22px; max-width:64ch}
+.ask li{margin-bottom:10px}
+
+footer{border-top:1px solid var(--rule); padding-top:20px; margin-top:12px; font-size:14.5px; color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">SolarFlexx (NI) Ltd</p>
+  <h1>One funnel, built in four stages</h1>
+  <p class="lede">GoHighLevel as the front door, a clean start, and the asset management layer built behind it.</p>
+  <p class="meta">Prepared 23 December 2026 &middot; For David Kernohan and the ops manager</p>
+</header>
+
+<section>
+  <div class="verdict">
+    <h2>GoHighLevel, and start clean</h2>
+    <p>Three reasons, and the third is the one that decides it.</p>
+    <p>You've used both on the road and preferred one. That's worth more than any feature comparison, because the system that gets used beats the system that scores well.</p>
+    <p>It does natively what you need most: every channel in one inbox on your phone, missed-call text-back, SMS follow-up, automatic review requests. Those are the gaps that lose jobs, and they're built in rather than bolted on.</p>
+    <p>And a <strong>clean start matters more than inherited data</strong>. Your HubSpot carries old customer records, confused names and the old company's email identity. Importing that mess into a new system would poison the asset register before it's built. Start empty, start correct.</p>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <h3>What you gain <span class="tag win">Day one</span></h3>
+      <ul>
+        <li>Facebook, Instagram, SMS, WhatsApp and calls in one mobile inbox</li>
+        <li>Missed-call text-back — the single highest-return automation for a trade business</li>
+        <li>Follow-up sequences after every stage, by text and email</li>
+        <li>Automatic review requests after each job, clean and well, maintenance</li>
+        <li>Flat fee for unlimited users as the team grows past four</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>What it costs you <span class="tag no">Trade-off</span></h3>
+      <ul>
+        <li>The glue to OpenSolar and Xero is more work than it would be elsewhere — a connector tool or a small custom bridge</li>
+        <li>You're renting; if you leave, the automations don't come with you</li>
+        <li>Usage billing on top of the monthly fee for texts and calls</li>
+        <li>A lot of features you'll never touch</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="flag">
+    <p><strong>One expectation to reset.</strong> No platform pulls <em>post comments</em> from TikTok, Instagram or LinkedIn into a central inbox, GoHighLevel included. Direct messages on Facebook and Instagram, yes. Comments, no — and TikTok and LinkedIn DMs aren't covered either. What's realistic is unified <em>capture</em>: one phone number, one WhatsApp, one form behind every bio link, so whatever platform someone finds you on, they land in the same funnel. Plan for that, not for one magic inbox.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Rent the plumbing, build the difference</h2>
+  <p>Everything splits into two piles. The first is commodity — thousands of firms need it, so renting is cheaper and safer than building. The second is yours alone, and it's where the business actually differentiates.</p>
+
+  <div class="cols">
+    <div class="col">
+      <h3>Rent it</h3>
+      <ul>
+        <li>Contacts, pipeline, inbox, calendar — GoHighLevel</li>
+        <li>SMS, email, review requests — GoHighLevel</li>
+        <li>Proposals and payment milestones — OpenSolar</li>
+        <li>Invoicing, VAT, accounts — Xero</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Build it</h3>
+      <ul>
+        <li><strong>The Health Check engine</strong> — asset register, 12-month recall, performance benchmarked against the original proposal</li>
+        <li>Stock and consumables per project, with minimum levels</li>
+        <li>Morning brief and weekly numbers</li>
+        <li>The bridge between GoHighLevel, OpenSolar and Xero</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>The Health Check engine is the whole business case. Nobody else sells it because nobody else can — it needs the original proposal figures sitting beside twelve months of real generation data. You have both. That comparison is what turns a free first year into a paid contract, and no CRM you can buy will ever build it for you.</p>
+  <p>It also means the install stops being the end of the sale. Your own words: the real work starts afterwards.</p>
+</section>
+
+<section>
+  <h2>The four stages</h2>
+
+  <div class="phase">
+    <div class="phase-head"><span class="num">1</span><h3>Never lose a lead</h3><span class="when">January</span></div>
+    <ul>
+      <li>Set up clean — no imported history, no old email identity</li>
+      <li>Pipeline built to match how you actually sell, not a default template</li>
+      <li>Every source into one funnel: website, Facebook, Instagram, WhatsApp, phone, referral</li>
+      <li>Missed-call text-back switched on from day one</li>
+      <li>Follow-up ladder after a proposal goes out</li>
+      <li>Four honest outcomes on every deal, including <em>revisit on a date</em>, diarised</li>
+    </ul>
+    <p class="payoff">Mostly configuration, not building. This stage is days, not weeks.</p>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><span class="num">2</span><h3>Money and handover</h3><span class="when">February</span></div>
+    <ul>
+      <li>Won deal creates the project; OpenSolar milestones flow through</li>
+      <li>Xero invoice status visible against the customer</li>
+      <li>Handover pack assembled and sent on completion</li>
+      <li>Review request a set number of days after handover, automatically</li>
+      <li>Every job's documents filed in one place, dated — contract, terms, payments, photos</li>
+    </ul>
+    <p class="payoff">Review volume is your fastest reputation fix: 16 reviews against competitors' 70 to 175. And the document trail is what tonight proved you need.</p>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><span class="num">3</span><h3>The recurring engine</h3><span class="when">March–April</span></div>
+    <ul>
+      <li><strong>Asset register</strong> — every install becomes a system record: panel count and model, inverter, battery, serials, commissioning date, and the proposal's predicted annual yield</li>
+      <li>Year-one panel clean scheduled automatically at handover</li>
+      <li>12-month Health Check booked automatically — safety and compliance first, then performance</li>
+      <li>Actual generation benchmarked against what you pitched, anomalies flagged, upgrade scope identified</li>
+      <li>Branded report generated for the customer</li>
+    </ul>
+    <p class="payoff">This is the product nobody else in NI has. Everything before it is table stakes.</p>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><span class="num">4</span><h3>Running the business</h3><span class="when">Ongoing</span></div>
+    <ul>
+      <li>Stock and consumables tracked per project, minimum levels, reorder alerts</li>
+      <li>Morning brief: today's jobs, who needs chasing, what's overdue, monitoring alerts</li>
+      <li>Weekly numbers: conversion by stage, average job value, recurring revenue, cash</li>
+      <li>Background research on grants, competitors and tariff changes</li>
+    </ul>
+    <p class="payoff">The part that replaces holding the whole operation in your head.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Your journey, mapped to the system</h2>
+  <p>The full traceability you described, with what happens automatically at each step.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Stage</th><th>What the system does</th><th>Stage</th></tr></thead>
+      <tbody>
+        <tr><td class="stage">Enquiry</td><td>Contact created from any source; owner assigned; acknowledgement sent within minutes</td><td class="auto">1</td></tr>
+        <tr><td class="stage">Missed call</td><td>Automatic text back before they ring the next installer</td><td class="auto">1</td></tr>
+        <tr><td class="stage">Pre-qual call</td><td>Task scheduled same day; outcome logged</td><td class="auto">1</td></tr>
+        <tr><td class="stage">Survey booked</td><td>Calendar event, travel time, confirmation and reminder</td><td class="auto">1</td></tr>
+        <tr><td class="stage">Survey done</td><td>Photos and notes attached; proposal deadline set</td><td class="auto">1</td></tr>
+        <tr><td class="stage">Proposal sent</td><td>OpenSolar quote linked; follow-up ladder starts</td><td class="auto">1</td></tr>
+        <tr><td class="stage">Decision</td><td>Won, lost to a competitor, no, or revisit on a date — with the date diarised</td><td class="auto">1</td></tr>
+        <tr><td class="stage">Deposit</td><td>Milestones from OpenSolar; chase if overdue</td><td class="auto">2</td></tr>
+        <tr><td class="stage">Install</td><td>Job scheduled, team assigned, stock drawn against the project</td><td class="auto">2, 4</td></tr>
+        <tr><td class="stage">Handover</td><td>Pack sent; final invoice raised; asset record created</td><td class="auto">2, 3</td></tr>
+        <tr><td class="stage">Review</td><td>Request sent a set number of days after handover</td><td class="auto">2</td></tr>
+        <tr><td class="stage">Month 6–9</td><td>Year-one panel clean scheduled and confirmed</td><td class="auto">3</td></tr>
+        <tr><td class="stage">Month 12</td><td>Health Check booked: safety and compliance, then performance</td><td class="auto">3</td></tr>
+        <tr><td class="stage">Benchmark</td><td>Generation compared against the proposal; report issued; upgrades flagged</td><td class="auto">3</td></tr>
+        <tr><td class="stage">Contract</td><td>Free period ends; paid maintenance offered on the back of the report</td><td class="auto">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Roughly what it costs</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Item</th><th>Shape of the cost</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td class="stage">GoHighLevel</td><td class="num-cell">Monthly fee, unlimited users, plus usage for texts and calls</td><td>Jan</td></tr>
+        <tr><td class="stage">OpenSolar</td><td class="num-cell">Already paying</td><td>—</td></tr>
+        <tr><td class="stage">Xero</td><td class="num-cell">Already paying</td><td>—</td></tr>
+        <tr><td class="stage">The bridge</td><td class="num-cell">A connector subscription, or nothing if built directly</td><td>Feb</td></tr>
+        <tr><td class="stage">The custom build</td><td class="num-cell">Your time with me, not a licence fee</td><td>Mar on</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="flag">
+    <p><strong>Don't take my figures for SaaS pricing.</strong> Tiers change constantly and I'd be quoting from memory. Check GoHighLevel's current plans before committing, and confirm what OpenSolar's API actually permits — that one I have not verified, and it decides how much of stage 2 is automatic rather than manual.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What I need from you to start</h2>
+  <div class="ask">
+    <ol>
+      <li><strong>Your social handles</strong> — TikTok, Instagram, Facebook, LinkedIn, YouTube. I couldn't find any by search except a LinkedIn page at roughly 80 followers, and they all need wiring into the funnel.</li>
+      <li><strong>How many of your 120+ maintained systems you installed yourself.</strong> If most are yours, you have proposal figures to benchmark against. If they're inherited, the first Health Check has to establish the baseline — a different build and a different sales conversation.</li>
+      <li><strong>Whether the ops manager runs this day to day.</strong> Design decisions change depending on who's driving it.</li>
+      <li><strong>Your standard terms and conditions.</strong> They need a retention of title clause before the next deposit is taken.</li>
+    </ol>
+    <p>None of it needs doing before the new year. Stage 1 is the one that pays for itself, and it's the one to start.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Written for SolarFlexx (NI) Ltd. Costs and platform limits are indicative and need checking against current pricing before you commit. Everything in stage 3 depends on having the original proposal figures for each installed system.</p>
+</footer>
+
+</div>
+</body>
+</html>
