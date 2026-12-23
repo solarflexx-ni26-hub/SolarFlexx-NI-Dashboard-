@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SolarFlexx systems plan</title>
-<meta name="claude:search" content="A build plan for SolarFlexx (NI) Ltd, a Northern Ireland solar installer, setting out GoHighLevel as the CRM front end and what to build around it. Covers a four-phase rollout from lead capture through invoicing to the twelve-month health check, performance benchmarking and stock control. Written as a scannable roadmap with phases, costs, trade-offs and open questions, like an internal operations plan or technology roadmap.">
+<meta name="claude:search" content="A build plan for SolarFlexx (NI) Ltd, a Northern Ireland solar installer, setting out GoHighLevel as the CRM front end and what to build around it. Covers a four-phase rollout from lead capture through invoicing to the twelve-month health check, performance benchmarking and stock control, plus a full specification for the enquiry form including fields, branching and auto-replies. Written as a scannable roadmap with phases, costs, trade-offs and open questions, like an internal operations plan or technology roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -255,6 +255,115 @@ footer{border-top:1px solid var(--rule); padding-top:20px; margin-top:12px; font
     </ul>
     <p class="payoff">The part that replaces holding the whole operation in your head.</p>
   </div>
+</section>
+
+<section>
+  <h2>The enquiry form</h2>
+  <p>The first thing to build, and the one piece that touches every channel. One form, a different link in each bio, so TikTok, Instagram, LinkedIn and the website all land in the same funnel.</p>
+
+  <h3 style="margin-top:22px">Fields, in order</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Shown</th></tr></thead>
+      <tbody>
+        <tr><td class="stage">Do you already have solar panels?</td><td>Yes / No / Not sure</td><td class="auto">Always</td></tr>
+        <tr><td class="stage">What can we help with?</td><td>Dropdown, options below</td><td class="auto">Always</td></tr>
+        <tr><td class="stage">Full name</td><td>Text</td><td class="auto">Always</td></tr>
+        <tr><td class="stage">Mobile number</td><td>Phone</td><td class="auto">Always</td></tr>
+        <tr><td class="stage">Email</td><td>Email</td><td class="auto">Always</td></tr>
+        <tr><td class="stage">Address with postcode</td><td>Address</td><td class="auto">Always</td></tr>
+        <tr><td class="stage">Monthly electricity spend</td><td>Dropdown, bands below</td><td class="auto">Always</td></tr>
+        <tr><td class="stage">Happy for us to survey the property?</td><td>Three options, below</td><td class="auto">Install only</td></tr>
+        <tr><td class="stage">How did you hear about us?</td><td>Dropdown</td><td class="auto">Always</td></tr>
+        <tr><td class="stage">Anything else we should know?</td><td>Long text, optional</td><td class="auto">Always</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Why "do you already have solar" goes first.</strong> One tap, and it splits your two business lines cleanly. Yes routes toward cleaning, health check, battery retrofit or a fault. No routes toward a new install or EV charger. The next question then shows only relevant options, which makes the form feel shorter than it is.</p>
+
+  <h3 style="margin-top:22px">The option lists</h3>
+  <div class="cols">
+    <div class="col">
+      <h3>What can we help with?</h3>
+      <ul>
+        <li>New solar panels</li>
+        <li>Battery for an existing system</li>
+        <li>EV charger</li>
+        <li>Panel cleaning</li>
+        <li>Annual health check or maintenance</li>
+        <li>Something's not working</li>
+        <li>Not sure yet</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Monthly electricity spend</h3>
+      <ul>
+        <li>Under £50</li>
+        <li>£50 – £150</li>
+        <li>£150 – £250</li>
+        <li>£250 or more</li>
+        <li>Not sure</li>
+      </ul>
+      <p style="font-size:15px; color:var(--ink-2)">The top and bottom options matter. Without them people guess, and a guess is worse than a blank.</p>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <h3>Happy for us to survey?</h3>
+      <ul>
+        <li>Yes, the sooner the better</li>
+        <li>Yes, but not for a few months</li>
+        <li>I'd rather have a chat on the phone first</li>
+      </ul>
+      <p style="font-size:15px; color:var(--ink-2)">The middle option is the valuable one: that's the revisit box filling itself in at the point of enquiry rather than three calls later.</p>
+    </div>
+    <div class="col">
+      <h3>How did you hear about us?</h3>
+      <ul>
+        <li>Google</li>
+        <li>Facebook, Instagram, TikTok, LinkedIn</li>
+        <li>Recommended by someone</li>
+        <li>Saw the van</li>
+        <li>Other</li>
+      </ul>
+      <p style="font-size:15px; color:var(--ink-2)">When someone picks "recommended", open a box asking who. That's the referral programme feeding itself, and it tells you exactly who to thank.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:22px">Under the submit button</h3>
+  <p>One line, and it doubles as your record of consent to contact them, timestamped automatically on submission:</p>
+  <p style="font-family:var(--mono); font-size:15px; background:var(--surface-2); border:1px solid var(--rule); border-radius:4px; padding:13px 15px">By sending this you're happy for us to call or text you about your enquiry.</p>
+
+  <h3 style="margin-top:22px">Auto-replies</h3>
+  <p>Both fire the moment the form is sent. Figures in brackets are yours to set, and check the phone number — it came off your OpenSolar proposal.</p>
+
+  <div class="cols">
+    <div class="col">
+      <h3>Text</h3>
+      <p style="font-size:15.5px">Thanks [Name] &mdash; David here at SolarFlexx NI. Got your enquiry. I'll ring you within [one working day]. If that doesn't suit, reply to this text and tell me when does.</p>
+    </div>
+    <div class="col">
+      <h3>Email</h3>
+      <p style="font-size:15.5px"><strong>Subject: Your SolarFlexx enquiry</strong><br><br>
+      Hi [Name],<br><br>
+      Thanks for getting in touch.<br><br>
+      I'll give you a ring within [one working day] to go through what you're after. That call takes about [ten minutes].<br><br>
+      If you want a survey after that, I do those myself. It's [about 40 minutes], and I'll run through the numbers with you on the day.<br><br>
+      If there's a better time to catch you, reply and let me know.<br><br>
+      Thanks,<br>
+      David<br>
+      SolarFlexx NI<br>
+      [0800 274 0014]</p>
+    </div>
+  </div>
+
+  <div class="flag">
+    <p><strong>Use a separate form link for each platform.</strong> Same form, different links, source captured as a hidden field. In three months you'll know which platform produces enquiries rather than just views — and you're about to put real effort into organic content, so you need to know which of it is working.</p>
+  </div>
+
+  <p><strong>Why the full address earns its place.</strong> It's the heaviest field on a phone, but it pays for itself: you can pull the roof up in OpenSolar before the pre-qual call and know the orientation, pitch, shading and rough panel count before you dial. Nobody else ringing them back has done that.</p>
 </section>
 
 <section>
